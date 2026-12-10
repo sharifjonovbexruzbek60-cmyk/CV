@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Terminal as TerminalIcon, Sparkles, CornerDownLeft, RotateCcw } from 'lucide-react';
 import { CV_DATA, PROJECTS_DATA } from '../data/cvData';
+import { CERTIFICATES_DATA, CYBERBILIM_ACCOUNT } from '../data/certificates';
 
 interface TerminalProps {
   lang: 'en' | 'uz';
@@ -43,7 +44,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
               Behruzbek Sharifjonov (i00nit) — Junior Cybersecurity Candidate
             </p>
             <p className="text-xs text-slate-400">
-              Age: 14 · Practical lab learner · TryHackMe: Top 15% · HTB: @i00nit
+              Age: 14 · Practical lab learner · TryHackMe: Top 10% · HTB: @i00nit
             </p>
             <p className="text-xs text-slate-400">
               Type <span className="text-cyan-400 font-mono font-bold">help</span> to list commands or click quick shortcuts below.
@@ -59,9 +60,14 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
   const [commandList, setCommandList] = useState<string[]>(['whoami']);
   const terminalEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [history]);
 
   function getCommandOutput(cmd: string, currentLang: 'en' | 'uz'): React.ReactNode {
@@ -77,7 +83,8 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
             <div><span className="text-cyan-400 font-bold">whoami</span> - {currentLang === 'en' ? 'Candidate bio & age' : 'Nomzod haqida'}</div>
             <div><span className="text-cyan-400 font-bold">skills</span> - {currentLang === 'en' ? 'Technical skills' : 'Ko\'nikmalar'}</div>
             <div><span className="text-cyan-400 font-bold">projects</span> - {currentLang === 'en' ? '5 GitHub repos' : '5 ta GitHub loyiha'}</div>
-            <div><span className="text-cyan-400 font-bold">thm</span> - {currentLang === 'en' ? 'TryHackMe rank (Top 15%)' : 'TryHackMe reytingi'}</div>
+            <div><span className="text-cyan-400 font-bold">cyberbilim</span> - {currentLang === 'en' ? 'CyberBilim (i0nits) certs' : 'CyberBilim (i0nits) sertifikatlari'}</div>
+            <div><span className="text-cyan-400 font-bold">thm</span> - {currentLang === 'en' ? 'TryHackMe rank (Top 10%)' : 'TryHackMe reytingi'}</div>
             <div><span className="text-cyan-400 font-bold">htb</span> - {currentLang === 'en' ? 'Hack The Box status (@i00nit)' : 'Hack The Box holati'}</div>
             <div><span className="text-cyan-400 font-bold">scan --demo</span> - {currentLang === 'en' ? 'TCP socket scan demo' : 'TCP soket skanerlash'}</div>
             <div><span className="text-cyan-400 font-bold">cwe-601</span> - {currentLang === 'en' ? 'Open Redirect research' : 'CWE-601 zaifligi'}</div>
@@ -97,10 +104,12 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
           <p className="text-slate-300">
             {currentLang === 'en'
               ? 'Cybersecurity learner practicing networking, Linux systems, Python socket programming, and web security in authorized labs.'
-              : 'Tarmoqlar, Linux tizimlari, Python soketlari va veb xavfsizligini ruxsat berilgan shaxsiy laboratoriyalarda o\'rganayotgan yosh nomzod.'}
+              : 'Tarmoqlar, Linux tizimlari, Python soketlari va veb xavfsizligini ruxsat berilgan shaxsiy laboratoriyalarda o\'rganayotgan nomzod.'}
           </p>
           <div className="flex flex-wrap gap-2 text-slate-400 pt-1">
-            <span>THM: Top 15%</span>
+            <span>CyberBilim: {CYBERBILIM_ACCOUNT.handle}</span>
+            <span>·</span>
+            <span>THM: Top 10%</span>
             <span>·</span>
             <span>HTB: @i00nit</span>
             <span>·</span>
@@ -156,12 +165,32 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
           <p className="text-emerald-400 font-bold">TryHackMe Profile & Achievements</p>
           <p className="text-slate-200">
             {currentLang === 'en'
-              ? 'Ranked in the Top 15% of all worldwide TryHackMe learners.'
-              : 'Dunyo bo\'ylab TryHackMe o\'rganuvchilari orasida eng yuqori 15% qatorida.'}
+              ? 'Ranked in the Top 10% of all worldwide TryHackMe learners.'
+              : 'Dunyo bo\'ylab TryHackMe o\'rganuvchilari orasida eng yuqori 10% qatorida.'}
           </p>
           <p className="text-slate-400">
             Completed tracks: Linux Fundamentals, Network Services (DNS, SSH, SMB, HTTP), Web Fundamentals, Nmap Network Scanning, Burp Suite Basics, and OWASP Top 10 rooms.
           </p>
+        </div>
+      );
+    }
+
+    if (trimmed === 'cyberbilim' || trimmed === 'certs' || trimmed === 'certificates') {
+      return (
+        <div className="space-y-2 text-xs">
+          <p className="text-emerald-400 font-bold">
+            CyberBilim — Account: {CYBERBILIM_ACCOUNT.handle} ({CERTIFICATES_DATA.length} Certificates)
+          </p>
+          {CERTIFICATES_DATA.map((cert) => (
+            <div key={cert.id} className="border-b border-slate-800/80 pb-1.5">
+              <div className="text-cyan-300 font-semibold">
+                {currentLang === 'en' ? cert.courseTitleEn : cert.courseTitleUz}
+              </div>
+              <div className="text-slate-400 text-[11px] font-mono">
+                {cert.date} · {cert.instructor} · ID: {cert.certificateId}
+              </div>
+            </div>
+          ))}
         </div>
       );
     }
@@ -218,7 +247,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
           <p className="text-emerald-400 font-bold">=== BEHRUZBEK SHARIFJONOV — JUNIOR CYBERSECURITY CANDIDATE ===</p>
           <p>Email: {CV_DATA.emails.join(' | ')}</p>
           <p>GitHub: {CV_DATA.githubUrl}</p>
-          <p>Age: 14 | THM: Top 15% | HTB: @i00nit | Focus: Authorized Labs</p>
+          <p>CyberBilim: {CYBERBILIM_ACCOUNT.handle} (4 Certs) | THM: Top 10% | HTB: @i00nit</p>
           <p className="text-slate-400">
             Focus: TCP/IP Sockets, Kali Linux, Python Scripting, Web Security (CWE-601, SQLi logic), Wireshark.
           </p>
@@ -328,7 +357,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
     }
   };
 
-  const quickCommands = ['whoami', 'skills', 'projects', 'scan --demo', 'thm', 'cwe-601', 'ethics'];
+  const quickCommands = ['whoami', 'cyberbilim', 'skills', 'projects', 'scan --demo', 'thm', 'cwe-601'];
 
   return (
     <div className="w-full bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl font-mono text-sm">
@@ -402,7 +431,6 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ lang }) => {
             onKeyDown={handleKeyDown}
             placeholder={lang === 'en' ? "type command (e.g. 'help', 'skills', 'scan --demo')..." : "buyruq kiriting ('help', 'projects', 'thm')..."}
             className="flex-1 bg-transparent border-none outline-none text-slate-100 font-mono text-xs focus:ring-0 placeholder:text-slate-600"
-            autoFocus
           />
           <button
             onClick={() => handleExecute(inputVal)}

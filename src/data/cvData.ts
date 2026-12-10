@@ -256,7 +256,7 @@ export const CV_DATA = {
   platforms: {
     tryhackme: {
       name: "TryHackMe",
-      rank: "Top 15% Platform Rank",
+      rank: "Top 10% Platform Rank",
       detailsEn: "40+ completed lab rooms: Linux Fundamentals, Network Services, Web Fundamentals, OWASP Top 10, Nmap.",
       detailsUz: "40 dan ortiq lab xonalari: Linux asoslari, tarmoq xizmatlari, veb asoslari, OWASP Top 10, Nmap."
     },
@@ -265,12 +265,18 @@ export const CV_DATA = {
       handle: "@i00nit",
       statusEn: "Junior learner (@i00nit), working through Starting Point boxes and Academy modules.",
       statusUz: "Boshlang'ich o'rganuvchi (@i00nit), Starting Point mashqlari va Akademiya modullarini o'rganmoqda."
+    },
+    cyberbilim: {
+      name: "CyberBilim",
+      handle: "i0nits",
+      detailsEn: "4 verified course certificates under account i0nits: Ethical Hacking, Computer Networks, Malware Analysis Basics, and Cybersecurity Fundamentals.",
+      detailsUz: "i0nits akkauntida 4 ta tasdiqlangan kurs sertifikati: Axloqiy xakerlik, Kompyuter tarmoqlari, Zararli dasturlarni tahlil qilish asoslari va Kiberxavfsizlik asoslari."
     }
   },
   ambitionEn: "Seeking an entry-level internship or junior role to apply practical lab skills and learn from experienced professionals.",
   ambitionUz: "Boshlang'ich amaliyot orqali shaxsiy lab ko'nikmalarimni rivojlantirish va amaliy tajriba orttirish.",
-  summaryEn: "Cybersecurity learner with hands-on practice in TCP/IP networking, Linux (Kali, Ubuntu WSL), Python socket scripting, and core security phases (reconnaissance, scanning, vulnerability checks, lab PoC, and reporting). Top 15% on TryHackMe, active on Hack The Box (@i00nit). Focused on authorized scopes and defensive remediation.",
-  summaryUz: "TCP/IP tarmoqlari, Linux (Kali, WSL), Python soket dasturlash va pentesting bosqichlarini (razvedka, skanerlash, zaiflik tahlili, labdagi PoC va hisobot berish) amalda o'rganayotgan yosh nomzod. TryHackMe'da top 15% foydalanuvchilar qatorida, HTB (@i00nit). Faqat ruxsat berilgan shaxsiy laboratoriyalarda tahlil olib boradi.",
+  summaryEn: "Cybersecurity learner with hands-on practice in TCP/IP networking, Linux (Kali, Ubuntu WSL), Python socket scripting, and core security phases (reconnaissance, scanning, vulnerability checks, lab PoC, and reporting). Top 10% on TryHackMe, active on CyberBilim (i0nits, 4 certificates) and Hack The Box (@i00nit). Focused on authorized scopes and defensive remediation.",
+  summaryUz: "TCP/IP tarmoqlari, Linux (Kali, WSL), Python soket dasturlash va pentesting bosqichlarini (razvedka, skanerlash, zaiflik tahlili, labdagi PoC va hisobot berish) amalda o'rganayotgan nomzod. TryHackMe'da top 10%, CyberBilim (i0nits — 4 ta sertifikat) va HTB (@i00nit) platformalarida faol. Faqat ruxsat berilgan shaxsiy laboratoriyalarda tahlil olib boradi.",
   
   skills: [
     {

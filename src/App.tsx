@@ -6,6 +6,7 @@ import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { InteractiveLabTools } from './components/InteractiveLabTools';
 import { SkillsRadarMatrix } from './components/SkillsRadarMatrix';
 import { ProjectsSection } from './components/ProjectsSection';
+import { CertificatesSection } from './components/CertificatesSection';
 import { EthicsAndMethodology } from './components/EthicsAndMethodology';
 import { ContactSection } from './components/ContactSection';
 import { FooterSection } from './components/FooterSection';
@@ -114,6 +115,9 @@ export default function App() {
 
             {/* Projects Showcase */}
             <ProjectsSection lang={lang} />
+
+            {/* CyberBilim Certificates & i0nits Account */}
+            <CertificatesSection lang={lang} />
 
             {/* Interactive Lab Tools */}
             <InteractiveLabTools lang={lang} />

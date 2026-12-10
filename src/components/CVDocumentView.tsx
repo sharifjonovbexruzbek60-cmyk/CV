@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Printer, Copy, Check, Edit3, Save, RotateCcw, Shield, ExternalLink, Mail, Github } from 'lucide-react';
 import { CV_DATA, PROJECTS_DATA, DEFAULT_PLACEHOLDERS, UserPlaceholders } from '../data/cvData';
+import { CERTIFICATES_DATA, CYBERBILIM_ACCOUNT } from '../data/certificates';
 
 interface CVDocumentViewProps {
   lang: 'en' | 'uz';
@@ -49,7 +50,7 @@ Phone: ${placeholders.phone}
 Primary Email: ${CV_DATA.emails[0]}
 Secondary Email: ${CV_DATA.emails[1]}
 GitHub: ${CV_DATA.githubUrl}
-TryHackMe: Top 15% Platform Rank | Hack The Box: @i00nit
+CyberBilim: ${CYBERBILIM_ACCOUNT.handle} (${CERTIFICATES_DATA.length} Verified Certificates) | TryHackMe: Top 10% Platform Rank | Hack The Box: @i00nit
 
 ==================================================
 PROFESSIONAL SUMMARY
@@ -93,9 +94,14 @@ HANDS-ON LAB PROJECTS & RESEARCH
    - Structured notebook tracking ethical penetration testing workflows, lab notes, and bug bounty reporting methodology.
 
 ==================================================
-PRACTICAL PLATFORMS & TRAINING
+PRACTICAL PLATFORMS & VERIFIED CERTIFICATES
 ==================================================
-- TryHackMe: Top 15% worldwide rank. Completed 40+ rooms (Linux Fundamentals, Network Services, Web Fundamentals, OWASP Top 10).
+- CyberBilim (Account: ${CYBERBILIM_ACCOUNT.handle}):
+${CERTIFICATES_DATA.map(
+  (cert) =>
+    `  * ${cert.courseTitleEn} — ${cert.date} | Instructor: ${cert.instructor} | ID: ${cert.certificateId}`
+).join('\n')}
+- TryHackMe: Top 10% worldwide rank. Completed 40+ rooms (Linux Fundamentals, Network Services, Web Fundamentals, OWASP Top 10).
 - Hack The Box: Active learner (@i00nit), progressing through Starting Point labs.
 
 ==================================================
@@ -268,7 +274,9 @@ EDUCATION & LANGUAGES
                 github.com/{CV_DATA.githubUser}
               </a>
               <span aria-hidden="true" className="text-slate-400">·</span>
-              <span className="font-semibold text-slate-900">TryHackMe: Top 15%</span>
+              <span className="font-semibold text-slate-900">CyberBilim: {CYBERBILIM_ACCOUNT.handle}</span>
+              <span aria-hidden="true" className="text-slate-400">·</span>
+              <span className="font-semibold text-slate-900">TryHackMe: Top 10%</span>
               <span aria-hidden="true" className="text-slate-400">·</span>
               <span>HTB: @i00nit</span>
             </div>
@@ -338,16 +346,26 @@ EDUCATION & LANGUAGES
             </div>
           </div>
 
-          {/* Section: Practical Platforms & Verified Progress */}
+          {/* Section: Practical Platforms & CyberBilim Certificates */}
           <div className="mb-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2 font-display">
-              {lang === 'en' ? 'Practical Security Platforms & Training' : 'Amaliy Xavfsizlik Platformalari'}
+              {lang === 'en' ? 'Practical Security Platforms & Certificates' : 'Amaliy Xavfsizlik Platformalari va Sertifikatlar'}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
+              <div className="border border-slate-200 rounded p-2.5 bg-slate-50/50">
+                <div className="flex items-center justify-between font-bold text-slate-900 mb-0.5">
+                  <span>CyberBilim</span>
+                  <span className="text-emerald-800 font-mono">{CYBERBILIM_ACCOUNT.handle}</span>
+                </div>
+                <p className="text-slate-600 text-[11px]">
+                  {lang === 'en' ? CV_DATA.platforms.cyberbilim.detailsEn : CV_DATA.platforms.cyberbilim.detailsUz}
+                </p>
+              </div>
+
               <div className="border border-slate-200 rounded p-2.5 bg-slate-50/50">
                 <div className="flex items-center justify-between font-bold text-slate-900 mb-0.5">
                   <span>TryHackMe</span>
-                  <span className="text-emerald-800 font-mono">Top 15% Worldwide</span>
+                  <span className="text-emerald-800 font-mono">Top 10% Worldwide</span>
                 </div>
                 <p className="text-slate-600 text-[11px]">
                   {lang === 'en' ? CV_DATA.platforms.tryhackme.detailsEn : CV_DATA.platforms.tryhackme.detailsUz}
@@ -363,6 +381,29 @@ EDUCATION & LANGUAGES
                   {lang === 'en' ? CV_DATA.platforms.hackthebox.statusEn : CV_DATA.platforms.hackthebox.statusUz}
                 </p>
               </div>
+            </div>
+
+            <div className="border border-slate-200 rounded p-3 bg-slate-50/40">
+              <div className="flex items-center justify-between text-[11px] font-bold text-slate-900 mb-1.5">
+                <span>
+                  {lang === 'en'
+                    ? `CyberBilim Verified Certificates (${CYBERBILIM_ACCOUNT.handle})`
+                    : `CyberBilim Tasdiqlangan Sertifikatlari (${CYBERBILIM_ACCOUNT.handle})`}
+                </span>
+                <span className="font-mono text-slate-500">4 / 4</span>
+              </div>
+              <ul className="space-y-1 text-[11px] text-slate-700">
+                {CERTIFICATES_DATA.map((cert) => (
+                  <li key={cert.id} className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <span className="font-semibold text-slate-900">
+                      {lang === 'en' ? cert.courseTitleEn : cert.courseTitleUz}
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-500 tabular-nums">
+                      {cert.date} · {cert.instructor} · {cert.certificateId}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 

@@ -38,17 +38,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, setActiveTab }) 
               {/* Modest, Factual Lead Copy */}
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
                 {lang === 'en'
-                  ? 'Cybersecurity learner with hands-on practice in TCP/IP networking, Linux (Kali Linux, Ubuntu WSL), Python socket scripting, and web vulnerability analysis. Practicing on TryHackMe (Top 15%) and Hack The Box (@i00nit) strictly within authorized lab scopes.'
-                  : 'TCP/IP tarmoqlari, Linux tizimlari (Kali Linux, Ubuntu WSL), Python soket dasturlash va veb xavfsizligini o\'rganayotgan nomzod. TryHackMe (Top 15%) va Hack The Box (@i00nit) platformalarida faqat ruxsat berilgan lab doirasida mashq qiladi.'}
+                  ? 'Cybersecurity learner with hands-on practice in TCP/IP networking, Linux (Kali Linux, Ubuntu WSL), Python socket scripting, and web vulnerability analysis. Active on CyberBilim (i0nits), TryHackMe (Top 10%), and Hack The Box (@i00nit) strictly within authorized lab scopes.'
+                  : 'TCP/IP tarmoqlari, Linux tizimlari (Kali Linux, Ubuntu WSL), Python soket dasturlash va veb xavfsizligini o\'rganayotgan nomzod. CyberBilim (i0nits), TryHackMe (Top 10%) va Hack The Box (@i00nit) platformalarida faqat ruxsat berilgan lab doirasida mashq qiladi.'}
               </p>
 
               {/* Clean Unboxed Metadata with Typographic Separators */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 pt-1 font-mono">
-                <span>TryHackMe: Top 15%</span>
+                <span>CyberBilim: i0nits</span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span>TryHackMe: Top 10%</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span>Hack The Box: @i00nit</span>
-                <span aria-hidden="true" className="text-slate-600">·</span>
-                <span>5 GitHub Repos</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span>Authorized Labs Only</span>
               </div>
@@ -136,8 +136,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, setActiveTab }) 
                 </div>
 
                 <div className="flex items-center justify-between">
+                  <span className="text-slate-400">CyberBilim:</span>
+                  <a href="#certificates" className="font-mono text-emerald-300 hover:underline">
+                    i0nits (4 {lang === 'en' ? 'Certs' : 'Sertifikat'})
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between">
                   <span className="text-slate-400">TryHackMe:</span>
-                  <span className="font-mono text-emerald-300">Top 15% Platform Rank</span>
+                  <span className="font-mono text-emerald-300">Top 10% Platform Rank</span>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -153,10 +160,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, setActiveTab }) 
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 text-xs">
           <div className="space-y-1">
             <span className="font-mono text-slate-400 uppercase tracking-wider">
+              CyberBilim
+            </span>
+            <div className="text-2xl font-bold text-emerald-400 font-mono tabular-nums">
+              i0nits
+            </div>
+            <p className="text-[11px] text-slate-400">
+              <a href="#certificates" className="hover:text-emerald-300 transition-colors">
+                {lang === 'en' ? '4 verified certificates' : '4 ta tasdiqlangan sertifikat'}
+              </a>
+            </p>
+          </div>
+
+          <div className="space-y-1">
+            <span className="font-mono text-slate-400 uppercase tracking-wider">
               TryHackMe
             </span>
             <div className="text-2xl font-bold text-emerald-400 font-mono tabular-nums">
-              Top 15%
+              Top 10%
             </div>
             <p className="text-[11px] text-slate-400">
               {lang === 'en' ? 'Completed 40+ practical rooms' : '40 dan ortiq amaliy xonalar'}
@@ -184,18 +205,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, setActiveTab }) 
             </div>
             <p className="text-[11px] text-slate-400">
               {lang === 'en' ? 'Public socket & research scripts' : 'Ochiq soket va tahlil skriptlari'}
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="font-mono text-slate-400 uppercase tracking-wider">
-              {lang === 'en' ? 'Testing Scope' : 'Sinov Qoidasi'}
-            </span>
-            <div className="text-2xl font-bold text-emerald-400 font-mono tabular-nums">
-              100% Lab
-            </div>
-            <p className="text-[11px] text-slate-400">
-              {lang === 'en' ? 'Strictly authorized environments' : 'Faqat ruxsat berilgan muhitda'}
             </p>
           </div>
         </div>
